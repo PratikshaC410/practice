@@ -1,79 +1,89 @@
-#include <iostream>
-#include <vector>
+#include <bits/stdc++.h>
+using namespace std;
 class Solution
 {
 public:
     int orangesRotting(vector<vector<int>> &grid)
     {
-        int rows = grid.size();
-        int cols = grid[0].size();
+
+        int n = grid.size();
+        int m = grid[0].size();
 
         queue<pair<int, int>> q;
-        int fresh = 0;
-        for (int i = 0; i < rows; i++)
+
+        vector<vector<int>> visited(n, vector<int>(m, 0));
+
+        for (int i = 0; i < n; i++)
         {
-            for (int j = 0; j < cols; j++)
+            for (int j = 0; j < m; j++)
             {
+
                 if (grid[i][j] == 2)
                 {
                     q.push({i, j});
-                }
-                else if (grid[i][j] == 1)
-                {
-                    fresh++;
+                    visited[i][j] = 1;
                 }
             }
         }
-
-        if (fresh == 0)
-            return 0;
-
-        int minutes = 0;
-
         int dr[] = {-1, 1, 0, 0};
         int dc[] = {0, 0, -1, 1};
+
+        int cnt = 0;
 
         while (!q.empty())
         {
 
-            int size = q.size();
-            bool rottenThisMinute = false;
+            int sz = q.size();
+            bool flag = false;
 
-            for (int i = 0; i < size; i++)
+            for (int i = 0; i < sz; i++)
             {
 
-                auto current = q.front();
+                int r = q.front().first;
+                int c = q.front().second;
+
                 q.pop();
 
-                int r = current.first;
-                int c = current.second;
-
-                for (int k = 0; k < 4; k++)
+                for (int d = 0; d < 4; d++)
                 {
 
-                    int nr = r + dr[k];
-                    int nc = c + dc[k];
+                    int nr = r + dr[d];
+                    int nc = c + dc[d];
 
-                    if (nr >= 0 && nr < rows &&
-                        nc >= 0 && nc < cols &&
+                    if (nr >= 0 && nr < n &&
+                        nc >= 0 && nc < m &&
+                        !visited[nr][nc] &&
                         grid[nr][nc] == 1)
                     {
 
+                        visited[nr][nc] = 1;
                         grid[nr][nc] = 2;
-                        fresh--;
+
                         q.push({nr, nc});
-                        rottenThisMinute = true;
+
+                        flag = true;
                     }
                 }
             }
 
-            if (rottenThisMinute)
-                minutes++;
+            if (flag)
+            {
+                cnt++;
+            }
         }
 
-        if (fresh > 0)
-            return -1;
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = 0; j < m; j++)
+            {
 
-        return minutes;
+                if (grid[i][j] == 1)
+                {
+                    return -1;
+                }
+            }
+        }
+
+        return cnt;
     }
 };
