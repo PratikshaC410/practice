@@ -1,65 +1,27 @@
-
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int main()
 {
     int t;
     cin >> t;
-
     while (t--)
     {
         int n;
         cin >> n;
-
-        vector<int> p(n);
-
-        for (int i = 0; i < n; i++)
+        int last = n + 1;
+        bool ok = true;
+        for (int i = 1; i <= n; i++)
         {
-            cin >> p[i];
-        }
-
-        int l = -1, r = -1;
-
-        for (int i = 0; i < n; i++)
-        {
-            if (p[i] != i + 1)
+            int x;
+            cin >> x;
+            if (x != i)
             {
-                l = i;
-                break;
+                if (x > last)
+                    ok = false;
+                last = x;
             }
         }
-
-        for (int i = n - 1; i >= 0; i--)
-        {
-            if (p[i] != i + 1)
-            {
-                r = i;
-                break;
-            }
-        }
-
-        if (l != -1)
-        {
-            reverse(p.begin() + l, p.begin() + r + 1);
-        }
-
-        bool sorted = true;
-
-        for (int i = 0; i < n; i++)
-        {
-            if (p[i] != i + 1)
-            {
-                sorted = false;
-                break;
-            }
-        }
-
-        if (sorted)
-            cout << "YES" << endl;
-        else
-            cout << "NO" << endl;
+        cout << (ok ? "YES" : "NO") << '\n';
     }
-
-    return 0;
 }
