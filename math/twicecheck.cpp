@@ -3,32 +3,30 @@ using namespace std;
 
 int main()
 {
-    int n;
+
     int t;
+    cin >> t;
     while (t--)
     {
+        int n;
         cin >> n;
 
-        vector<int> a(n);
-
+        vector<int> freq(n + 1, 0);
         for (int i = 0; i < n; i++)
         {
-            cin >> a[i];
+            int x;
+            cin >> x;
+            freq[x]++;
         }
 
-        int cnt = 0;
-        for (int i = 0; i < n; i++)
+        int score = 0;
+        for (int x = 1; x <= n; x++)
         {
-            for (int j = i + 1; j < n; j++)
-            {
-                if (a[i] == a[j])
-                {
-                    cnt++;
-                }
-            }
+            score += freq[x] / 2;
         }
-        cout << cnt << endl;
+
+        cout << score << '\n';
     }
 
-        return 0;
+    return 0;
 }
