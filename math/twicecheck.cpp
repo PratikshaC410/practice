@@ -4,28 +4,31 @@ using namespace std;
 int main()
 {
     int n;
-    cout << "enter n" << endl;
-    cin >> n;
-
-    vector<int> a(n);
-    cout << "enter ele" << endl;
-    for (int i = 0; i < n; i++)
+    int t;
+    while (t--)
     {
-        cin >> a[i];
-    }
+        cin >> n;
 
-    int cnt = 0;
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = i + 1; j < n; j++)
+        vector<int> a(n);
+
+        for (int i = 0; i < n; i++)
         {
-            if (a[i] == a[j])
+            cin >> a[i];
+        }
+
+        int cnt = 0;
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = i + 1; j < n; j++)
             {
-                cnt++;
+                if (a[i] == a[j])
+                {
+                    cnt++;
+                }
             }
         }
+        cout << cnt << endl;
     }
 
-    cout << "cnt is " << cnt << endl;
-    return 0;
+        return 0;
 }
