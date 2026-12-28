@@ -1,0 +1,20 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main()
+{
+
+    int t;
+    if (!(cin >> t))
+        return 0;
+
+    while (t--)
+    {
+        string a, b, c;
+        cin >> a >> b >> c;
+        cout << a[0] << b[0] << c[0] << '\n';
+    }
+
+    return 0;
+}
