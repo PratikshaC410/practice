@@ -8,25 +8,28 @@ int main()
 
     while (t--)
     {
+
         int n, m;
         cin >> n >> m;
 
         int sum = 0;
         int count = 0;
+        bool flag = true;
 
         for (int i = 0; i < n; i++)
         {
+
             string s;
             cin >> s;
 
-            if (sum + s.size() <= m)
+            if (flag && sum + s.size() <= m)
             {
                 sum += s.size();
                 count++;
             }
             else
             {
-                break;
+                flag = false;
             }
         }
 
