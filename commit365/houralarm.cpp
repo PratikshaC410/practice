@@ -14,6 +14,11 @@ int main()
 
         long long ans = a;
 
+        if (ans >= l && ans <= r)
+        {
+            ans = r + 1;
+        }
+
         for (int i = 1; i < n; i++)
         {
 
